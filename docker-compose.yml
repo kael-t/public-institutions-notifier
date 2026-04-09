@@ -1,0 +1,17 @@
+services:
+  notifier:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gov-notifier
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    command: ["python", "main.py", "--mode", "schedule"]
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
